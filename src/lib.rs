@@ -1,4 +1,4 @@
-#![feature(type_alias_impl_trait)]
+#![feature(impl_trait_in_assoc_type)]
 
 pub mod square;
 pub mod hexagon;
@@ -57,6 +57,8 @@ where
     type NodeId = Coord;
     type Distance = Dir::Distance;
     type EdgeValue = Dir;
+    // for some reason, this is "unstable" but the type cannot be stated explicitly
+    // due to type parameters being closures (could try `impl Fn...` and hit the same wall)
     type EdgeList = impl Iterator<Item = Edge<Self::NodeId, Self::Distance, Self::EdgeValue>> + 'm;
 
     fn edges(&self, node: Self::NodeId) -> Self::EdgeList {
