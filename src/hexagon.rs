@@ -152,7 +152,7 @@ impl Direction for HexDir {
     type Coord = Axial;
     type Distance = u32;
     
-    fn step(&self, coord: Self::Coord) -> Edge<Self::Coord, Self::Distance, Self> {
+    fn edge_from(&self, coord: Self::Coord) -> Edge<Self::Coord, Self::Distance, Self> {
         Edge {
             destination: coord + self.offset(),
             distance: 1,

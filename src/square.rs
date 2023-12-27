@@ -74,7 +74,7 @@ impl Direction for Orthogonal {
     type Coord = Cartesian;
     type Distance = u32;
 
-    fn step(&self, coord: Self::Coord) -> Edge<Self::Coord, Self::Distance, Self> {
+    fn edge_from(&self, coord: Self::Coord) -> Edge<Self::Coord, Self::Distance, Self> {
         Edge {
             destination: coord + self.offset(),
             distance: 1,
@@ -146,7 +146,7 @@ impl Direction for Diagonal {
     type Coord = Cartesian;
     type Distance = u32;
 
-    fn step(&self, coord: Self::Coord) -> Edge<Self::Coord, Self::Distance, Self> {
+    fn edge_from(&self, coord: Self::Coord) -> Edge<Self::Coord, Self::Distance, Self> {
         Edge {
             destination: coord + self.offset(),
             distance: self.distance(),

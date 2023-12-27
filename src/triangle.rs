@@ -29,7 +29,7 @@ impl Direction for TriDir {
     type Coord = Folded;
     type Distance = u32;
     
-    fn step(&self, coord: Self::Coord) -> Edge<Self::Coord, Self::Distance, Self> {
+    fn edge_from(&self, coord: Self::Coord) -> Edge<Self::Coord, Self::Distance, Self> {
         let Folded { u, v, h } = coord;
 
         use TriDir::*;

@@ -11,6 +11,8 @@ use ::std::marker::PhantomData;
 pub struct Edge<Node, Distance, Value> {
     pub destination: Node,
     pub distance: Distance,
+    // strangely named, contains backward direction in all provided implementations
+    // TODO: investigate this further
     pub value: Value,
 }
 
@@ -27,7 +29,7 @@ pub trait Direction: Sized {
     type Coord;
     type Distance;
 
-    fn step(&self, coord: Self::Coord) -> Edge<Self::Coord, Self::Distance, Self>;
+    fn edge_from(&self, coord: Self::Coord) -> Edge<Self::Coord, Self::Distance, Self>;
     fn list() -> &'static [Self];
 }
 
@@ -64,7 +66,7 @@ where
     fn edges(&self, node: Self::NodeId) -> Self::EdgeList {
         Dir::list()
             .iter()
-            .map( move |dir| dir.step(node.clone()) )
+            .map( move |dir| dir.edge_from(node.clone()) )
             .filter( |edge| !self.blockers.contains(&edge.destination) )
     }
 }
